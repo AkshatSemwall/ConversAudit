@@ -1,0 +1,95 @@
+{
+  "rubric_name": "Sales Conversation Rubric v1.0",
+  "version": "1.0",
+  "description": "Default rubric for auditing sales conversations across tone, protocol, closure, and follow-up dimensions.",
+  "metrics": {
+    "tone": {
+      "weight": 0.25,
+      "threshold": 0.6,
+      "description": "Measures politeness, empathy, and professionalism of the agent.",
+      "keywords": {
+        "positive": [
+          "please", "thank you", "thanks", "appreciate", "happy to help",
+          "absolutely", "certainly", "of course", "great", "wonderful",
+          "understand", "sorry", "apologize", "respect", "glad"
+        ],
+        "negative": [
+          "whatever", "no way", "impossible", "cannot", "never",
+          "problem", "complaint", "angry", "frustrated", "unhappy",
+          "bad", "terrible", "worst", "horrible", "awful"
+        ]
+      },
+      "scoring_logic": "keyword_ratio",
+      "coaching_feedback": {
+        "low": "Improve politeness and empathy. Use words like 'please', 'thank you', and 'I understand' more frequently.",
+        "medium": "Tone is adequate but can be improved. Focus on empathetic language when addressing customer concerns.",
+        "high": "Excellent tone maintained throughout the conversation."
+      }
+    },
+    "protocol_adherence": {
+      "weight": 0.25,
+      "threshold": 0.6,
+      "description": "Measures adherence to sales protocol including greeting, product pitch, objection handling, and closing.",
+      "keywords": {
+        "greeting": ["hello", "hi", "good morning", "good afternoon", "good evening", "welcome", "greetings"],
+        "introduction": ["my name is", "i am", "calling from", "representing", "team"],
+        "product_pitch": ["offer", "product", "service", "solution", "feature", "benefit", "plan", "package"],
+        "objection_handling": ["understand your concern", "let me clarify", "great question", "that's fair", "allow me"],
+        "closing": ["confirm", "proceed", "finalize", "sign up", "get started", "enroll", "register", "next step"]
+      },
+      "scoring_logic": "phase_completion",
+      "coaching_feedback": {
+        "low": "Critical protocol steps are missing. Ensure you greet, introduce yourself, pitch the product, handle objections, and attempt a close.",
+        "medium": "Some protocol phases are incomplete. Review and practice the full sales script.",
+        "high": "Protocol adherence is strong. All key phases are well covered."
+      }
+    },
+    "closure_attempts": {
+      "weight": 0.25,
+      "threshold": 0.5,
+      "description": "Measures the number and quality of closing attempts made by the sales agent.",
+      "keywords": {
+        "positive": [
+          "shall we proceed", "ready to move forward", "can i confirm",
+          "would you like to", "are you interested", "let's get started",
+          "book now", "secure your spot", "take advantage", "limited time",
+          "enroll today", "sign up now", "complete the process", "next steps"
+        ],
+        "negative": []
+      },
+      "scoring_logic": "frequency_count",
+      "min_attempts": 2,
+      "coaching_feedback": {
+        "low": "Closure attempts are insufficient. Make at least 2-3 explicit closing attempts during the conversation.",
+        "medium": "Closure attempts are present but could be more assertive. Practice confident closing language.",
+        "high": "Strong closing technique demonstrated."
+      }
+    },
+    "follow_up_quality": {
+      "weight": 0.25,
+      "threshold": 0.5,
+      "description": "Measures commitment to follow-up actions and next steps communicated to the customer.",
+      "keywords": {
+        "positive": [
+          "follow up", "follow-up", "call you back", "send you", "email you",
+          "touch base", "reach out", "check in", "update you", "keep you informed",
+          "next meeting", "schedule", "appointment", "reminder", "within 24 hours",
+          "tomorrow", "by end of day", "this week"
+        ],
+        "negative": []
+      },
+      "scoring_logic": "keyword_ratio",
+      "coaching_feedback": {
+        "low": "No follow-up commitment made. Always set a clear next step or follow-up timeline with the customer.",
+        "medium": "Follow-up mentioned but lacks specificity. Provide exact timelines and commitments.",
+        "high": "Excellent follow-up planning with clear timelines communicated."
+      }
+    }
+  },
+  "overall_scoring": {
+    "excellent": {"min": 0.8, "label": "Excellent"},
+    "good": {"min": 0.65, "label": "Good"},
+    "needs_improvement": {"min": 0.5, "label": "Needs Improvement"},
+    "poor": {"min": 0.0, "label": "Poor"}
+  }
+}

@@ -1,0 +1,4 @@
+# ConversAudit Daily Cron Job
+# Runs the full audit pipeline every day at 6:00 AM
+# Format: min hour dom month dow command
+0 6 * * * cd /app && python conversaudit.py --input data/transcripts --output reports --rubric rubrics/default_rubric.json >> logs/cron_$(date +\%Y\%m\%d).log 2>&1

@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  conversaudit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: conversaudit_runner
+    volumes:
+      # Mount local transcript data into the container
+      - ./data:/app/data
+      # Mount local rubrics (so you can customize without rebuilding)
+      - ./rubrics:/app/rubrics
+      # Mount output directory to retrieve reports on host
+      - ./reports:/app/reports
+      # Optional: Mount Google credentials for Sheets integration
+      - ./credentials.json:/app/credentials.json:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Default: run the full pipeline on sample transcripts
+    command: >
+      python conversaudit.py
+      --input data/sample_transcripts
+      --output reports
+      --rubric rubrics/default_rubric.json
+    restart: "no"
+
+  # Scheduler service for daily automation (uses cron inside container)
+  conversaudit_scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: conversaudit_scheduler
+    volumes:
+      - ./data:/app/data
+      - ./rubrics:/app/rubrics
+      - ./reports:/app/reports
+      - ./credentials.json:/app/credentials.json:ro
+      - ./automation/crontab:/etc/cron.d/conversaudit:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: >
+      bash -c "apt-get update -qq && apt-get install -y -qq cron &&
+               chmod 0644 /etc/cron.d/conversaudit &&
+               crontab /etc/cron.d/conversaudit &&
+               cron -f"
+    restart: unless-stopped
+    profiles:
+      - scheduler

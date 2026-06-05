@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Reports and data outputs (keep structure, ignore generated files)
+reports/*.csv
+reports/*.json
+logs/*.log
+
+# Credentials (NEVER commit these)
+credentials.json
+*.json.bak
+service_account*.json
+token.json
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# OS
+desktop.ini

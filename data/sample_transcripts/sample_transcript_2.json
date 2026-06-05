@@ -1,0 +1,34 @@
+[
+  {
+    "conversation_id": "CONV004",
+    "messages": [
+      {"timestamp": "2024-01-16 09:00:01", "sender": "Neha_Agent", "role": "agent", "message": "Hi there! Good morning, this is Neha calling from EduFirst. Is this a good time?"},
+      {"timestamp": "2024-01-16 09:00:25", "sender": "Meena_Customer", "role": "customer", "message": "Yes, go ahead."},
+      {"timestamp": "2024-01-16 09:00:45", "sender": "Neha_Agent", "role": "agent", "message": "Thank you! I'm reaching out because your child recently visited our website and showed interest in our NEET preparation program. We have an excellent offer currently. Are you looking for medical entrance prep?"},
+      {"timestamp": "2024-01-16 09:01:20", "sender": "Meena_Customer", "role": "customer", "message": "Yes, my daughter wants to be a doctor."},
+      {"timestamp": "2024-01-16 09:01:40", "sender": "Neha_Agent", "role": "agent", "message": "That's a wonderful goal! Our NEET program has a 78% success rate and includes biology, chemistry, and physics with India's top educators. We'd love to get her started with a free demo class. Would you like to enroll her for the demo this week?"},
+      {"timestamp": "2024-01-16 09:02:20", "sender": "Meena_Customer", "role": "customer", "message": "How much does the full program cost?"},
+      {"timestamp": "2024-01-16 09:02:45", "sender": "Neha_Agent", "role": "agent", "message": "The full NEET program for one year is Rs. 35,000. But right now, we have a special discount — Rs. 28,000 only. That's a saving of Rs. 7,000! And we have easy EMI of Rs. 2,500 per month. Shall we book the demo class and get started?"},
+      {"timestamp": "2024-01-16 09:03:30", "sender": "Meena_Customer", "role": "customer", "message": "Can I get some time to think?"},
+      {"timestamp": "2024-01-16 09:03:50", "sender": "Neha_Agent", "role": "agent", "message": "Of course! I completely understand. This is a big decision and I respect that. I'll send you all the details on WhatsApp. Can I follow up with you tomorrow morning? I want to make sure all your questions are answered before this offer ends."},
+      {"timestamp": "2024-01-16 09:04:20", "sender": "Meena_Customer", "role": "customer", "message": "Yes, tomorrow morning is fine."},
+      {"timestamp": "2024-01-16 09:04:35", "sender": "Neha_Agent", "role": "agent", "message": "Great! I'll reach out tomorrow by 10 AM. Thank you so much, Meena! Have a lovely day!"}
+    ]
+  },
+  {
+    "conversation_id": "CONV005",
+    "messages": [
+      {"timestamp": "2024-01-16 10:30:01", "sender": "Vikram_Agent", "role": "agent", "message": "Hello? Who's this?"},
+      {"timestamp": "2024-01-16 10:30:15", "sender": "Raju_Customer", "role": "customer", "message": "Uh, I got a missed call from this number about education programs?"},
+      {"timestamp": "2024-01-16 10:30:35", "sender": "Vikram_Agent", "role": "agent", "message": "Yeah we sell courses. What do you need?"},
+      {"timestamp": "2024-01-16 10:31:00", "sender": "Raju_Customer", "role": "customer", "message": "I was looking for something for my son in class 9."},
+      {"timestamp": "2024-01-16 10:31:20", "sender": "Vikram_Agent", "role": "agent", "message": "We have class 9 package. It's 10000 rupees."},
+      {"timestamp": "2024-01-16 10:31:45", "sender": "Raju_Customer", "role": "customer", "message": "That seems expensive. What all is included?"},
+      {"timestamp": "2024-01-16 10:32:00", "sender": "Vikram_Agent", "role": "agent", "message": "Classes, tests, everything. It's a standard package."},
+      {"timestamp": "2024-01-16 10:32:30", "sender": "Raju_Customer", "role": "customer", "message": "I'm not sure about this. Can you send me more information?"},
+      {"timestamp": "2024-01-16 10:32:45", "sender": "Vikram_Agent", "role": "agent", "message": "Sure whatever. Give me your number."},
+      {"timestamp": "2024-01-16 10:33:05", "sender": "Raju_Customer", "role": "customer", "message": "It's 9876543210"},
+      {"timestamp": "2024-01-16 10:33:15", "sender": "Vikram_Agent", "role": "agent", "message": "Ok. I'll send it."}
+    ]
+  }
+]
