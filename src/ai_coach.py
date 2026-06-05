@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 # Try importing generative AI
 try:
-    import google.generativeai as genai
+    from google import genai
     HAS_GEMINI = True
 except ImportError:
     HAS_GEMINI = False
@@ -34,7 +34,7 @@ def generate_ai_coaching_notes(
         return []
 
     if not HAS_GEMINI:
-        logger.error("google-generativeai is not installed. Please run: pip install google-generativeai")
+        logger.error("google-genai is not installed. Please run: pip install google-genai")
         return []
 
     api_key = os.environ.get("GEMINI_API_KEY")
@@ -42,9 +42,7 @@ def generate_ai_coaching_notes(
         logger.error("GEMINI_API_KEY environment variable is not set. Cannot use AI coaching.")
         return []
 
-    genai.configure(api_key=api_key)
-    # Use gemini-1.5-flash as it's free and fast
-    model = genai.GenerativeModel('gemini-1.5-flash')
+    client = genai.Client(api_key=api_key)
 
     ai_notes_list = []
     
@@ -86,7 +84,10 @@ Return ONLY a valid JSON array of strings. Example:
 """
         
         try:
-            response = model.generate_content(prompt)
+            response = client.models.generate_content(
+                model='gemini-2.5-flash',
+                contents=prompt,
+            )
             text = response.text.strip()
             # Clean up potential markdown formatting
             if text.startswith("```json"):
