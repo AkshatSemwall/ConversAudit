@@ -433,3 +433,12 @@ ConversAudit/
 ## License
 
 MIT © ConversAudit Contributors
+# #   I n t e r a c t i v e   R e a c t   D a s h b o a r d  
+ W e   h a v e   i n c l u d e d   a   p r e m i u m   i n t e r a c t i v e   R e a c t   d a s h b o a r d .   S i m p l y   r u n   t h e   f o l l o w i n g   c o m m a n d s :  
+ ` ` ` b a s h  
+ c d   d a s h b o a r d  
+ n p m   i n s t a l l  
+ n p m   r u n   d e v  
+ ` ` `  
+ T h e n   d r a g   a n d   d r o p   t h e   g e n e r a t e d   \  u d i t _ s u m m a r y . j s o n \   i n t o   t h e   w e b   a p p l i c a t i o n   t o   v i e w   i n t e r a c t i v e   a n a l y t i c s !  
+ 
