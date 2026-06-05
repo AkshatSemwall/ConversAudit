@@ -19,6 +19,10 @@ from preprocessing import preprocess_dataframe, group_by_conversation, compute_c
 from scoring import load_rubric, score_all_conversations, scores_to_dataframe
 from nlp_analysis import run_nlp_pipeline
 from coaching import generate_all_coaching_notes, generate_team_summary
+try:
+    from ai_coach import generate_ai_coaching_notes
+except ImportError:
+    generate_ai_coaching_notes = None
 from reporting import (
     build_report_dataframe,
     export_csv,
@@ -86,6 +90,12 @@ Examples:
         "--credentials",
         default="credentials.json",
         help="Path to Google service account credentials JSON. Default: credentials.json",
+    )
+    parser.add_argument(
+        "--ai-provider",
+        default=None,
+        choices=["gemini"],
+        help="Optional: Use Generative AI (e.g. 'gemini') for highly personalized coaching notes. Requires GEMINI_API_KEY.",
     )
     parser.add_argument(
         "--no-nlp",
@@ -166,6 +176,20 @@ def run_pipeline(args) -> dict:
     # ----- Step 6: Generate Coaching Notes -----
     logger.info("\n[5/6] Generating coaching notes...")
     coaching_notes = generate_all_coaching_notes(scores, rubric, nlp_results or None)
+    
+    if args.ai_provider and generate_ai_coaching_notes:
+        logger.info(f"      Enriching notes using Generative AI ({args.ai_provider})...")
+        ai_notes_list = generate_ai_coaching_notes(grouped, scores, provider=args.ai_provider)
+        
+        # Merge AI notes into standard coaching notes so dashboards pick it up automatically
+        ai_notes_by_id = {an["conversation_id"]: an["ai_coaching_notes"] for an in ai_notes_list}
+        for note_group in coaching_notes:
+            cid = note_group["conversation_id"]
+            if cid in ai_notes_by_id and ai_notes_by_id[cid]:
+                # Prepend AI notes, marked clearly
+                ai_formatted = [f"[AI COACH] {n}" for n in ai_notes_by_id[cid]]
+                note_group["coaching_notes"] = ai_formatted + note_group["coaching_notes"]
+
     team_summary = generate_team_summary(coaching_notes, rubric)
     logger.info(f"\n{team_summary}")
 

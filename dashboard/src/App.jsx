@@ -278,9 +278,16 @@ function App() {
                           {coachingInfo.coaching_notes.map((note, nIdx) => {
                             const isLow = note.includes('| LOW');
                             const isHigh = note.includes('| HIGH');
+                            const isAI = note.includes('[AI COACH]');
+                            let clsName = 'note-item';
+                            if (isAI) clsName += ' ai-note';
+                            else if (isLow) clsName += ' low';
+                            else if (isHigh) clsName += ' high';
+                            else clsName += ' medium';
+                            
                             return (
-                              <li key={nIdx} className={`note-item ${isLow ? 'low' : isHigh ? 'high' : 'medium'}`}>
-                                {note}
+                              <li key={nIdx} className={clsName}>
+                                {note.replace('[AI COACH]', '✨ AI Insight:')}
                               </li>
                             );
                           })}

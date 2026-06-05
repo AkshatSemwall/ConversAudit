@@ -399,6 +399,11 @@ body {
 .note-item.low { border-left-color: var(--danger); }
 .note-item.medium { border-left-color: var(--warning); }
 .note-item.high { border-left-color: var(--success); }
+.note-item.ai-note {
+  border-left-color: #a855f7;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.15), rgba(0, 0, 0, 0.2));
+  font-style: italic;
+}
 
 /* Clusters */
 .clusters-container {
